@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAS 2035</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#161d2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAS 2035">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<script>
+/* لو مفتوحة من الأيقونة: طوالي على اللوحة. لو من المتصفح: خطوات التثبيت. */
+const APP="https://claude.ai/artifact/WckeiRKHHJzKKG7346frks";
+const inApp=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+if(inApp)location.replace(APP);
+</script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#161d2d;color:#f5f0e6;font:17px/1.7 -apple-system,"Segoe UI",Tahoma,sans-serif;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;text-align:center}
+img{width:132px;height:132px;border-radius:28px;border:1px solid #3a4258}
+h1{font-size:28px;line-height:1.4;margin:18px 0 26px;color:#e0b45c}
+.t{font-size:13px;letter-spacing:.13em;color:#d9a94f;margin:0 0 28px}
+ol{text-align:start;margin:0 0 24px;padding:18px 40px 18px 18px;background:#0c111b;border-radius:10px}li{padding:4px 0}
+button,a.b{display:block;width:100%;min-height:52px;border:0;border-radius:8px;font-family:inherit;font-weight:600;font-size:17px;line-height:50px;text-decoration:none;cursor:pointer;margin-top:10px}
+button{background:linear-gradient(135deg,#ecca86,#cf9d45 55%,#b28333);color:#161d2d}a.b{color:#d9a94f;border:1px solid #6d5c39}
+[hidden]{display:none}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="شعار MAS 2035">
+  <h1 dir="ltr">MAS 2035</h1>
+  <ol id="ios" hidden><li>افتح الصفحة دي في <b>Safari</b>.</li><li>اضغط زر <b>المشاركة</b>.</li><li>اختار <b>إضافة إلى الشاشة الرئيسية</b>، بعدها <b>إضافة</b>.</li></ol>
+  <ol id="and" hidden><li>اضغط <b>ثبّت التطبيق</b> تحت.</li><li>لو الزر ما ظهر: قائمة Chrome فوق، بعدها <b>إضافة إلى الشاشة الرئيسية</b>.</li></ol>
+  <button id="go" type="button" hidden>ثبّت التطبيق</button>
+  <a class="b" id="open" href="https://claude.ai/artifact/WckeiRKHHJzKKG7346frks">افتح اللوحة</a>
+</main>
+<script>
+const $=i=>document.getElementById(i),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+$(ios?"ios":"and").hidden=false;
+let ask=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("go").hidden=false});
+addEventListener("appinstalled",()=>{$("go").hidden=true});
+$("go").onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$("go").hidden=true};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
